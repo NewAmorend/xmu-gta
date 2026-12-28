@@ -546,3 +546,16 @@
     padding: 12px 14px;
   }
 }
+
+/* Reduced motion: covers still change, on request, but without the Ken Burns
+   drift; launcher.ts also stops advancing the slides on its own. */
+@media (prefers-reduced-motion: reduce) {
+  .xl-slide.is-active,
+  .xload-slide.is-active {
+    animation: none;
+    transition: none;
+  }
+  .xl-join-panel.is-open {
+    animation: none;
+  }
+}

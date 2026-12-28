@@ -15,6 +15,9 @@ const COVER_SLIDES = [
   { url: '/ui/cover/furong-lake.webp', label: '思明 · 芙蓉湖与拱桥', tip: '点击右下角或按 M 键可随时跨校区前往思明山海校区与马来西亚分校。' },
 ]
 
+// Slides change only on request for users who ask the system for less motion.
+const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function randomNick() {
   const base = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)]
   const num = Math.floor(10 + Math.random() * 89)
@@ -167,7 +170,7 @@ export function showLauncher(): Promise<GameSession> {
     dotBtns.forEach((btn) => {
       btn.onclick = () => showSlide(Number(btn.dataset.idx) || 0)
     })
-    const slidePoll = window.setInterval(() => showSlide(coverIdx + 1), 5600)
+    const slidePoll = stillMotion() ? 0 : window.setInterval(() => showSlide(coverIdx + 1), 5600)
 
     const finish = (session: GameSession) => {
       clearInterval(poll)
@@ -229,7 +232,7 @@ export function showLoadingScreen(mode: 'solo' | 'online', nickname: string) {
     <div class="xload-slides">${slidesHtml}</div>
     <div class="xl-grade"></div>
     <div class="xl-vignette"></div>
-    <div class="xload-badge">${mode === 'online' ? `多人联机 · ${nickname}` : '单人模式 · 鹭岛新生'}</div>
+    <div class="xload-badge"></div>
     <div class="xload-row">
       <div class="xload-tip-box">
         <div class="xload-place" id="xload-place">${COVER_SLIDES[0].label}</div>
@@ -244,6 +247,9 @@ export function showLoadingScreen(mode: 'solo' | 'online', nickname: string) {
       </div>
     </div>
   `
+  // Nicknames are validated, but textContent keeps the badge plain text regardless.
+  ;(el.querySelector('.xload-badge') as HTMLDivElement).textContent =
+    mode === 'online' ? `多人联机 · ${nickname}` : '单人模式 · 鹭岛新生'
   document.body.append(el)
 
   const slideEls = [...el.querySelectorAll('.xload-slide')] as HTMLDivElement[]
@@ -254,7 +260,7 @@ export function showLoadingScreen(mode: 'solo' | 'online', nickname: string) {
   const fillEl = el.querySelector('#xload-fill') as HTMLDivElement
 
   let slideIdx = 0
-  const slideTimer = window.setInterval(() => {
+  const slideTimer = stillMotion() ? 0 : window.setInterval(() => {
     slideIdx = (slideIdx + 1) % COVER_SLIDES.length
     slideEls.forEach((s, i) => s.classList.toggle('is-active', i === slideIdx))
     placeEl.textContent = COVER_SLIDES[slideIdx].label
