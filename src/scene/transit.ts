@@ -9,8 +9,9 @@ export function installTransit(
 ) {
   const hud = document.querySelector('main')!
   const menu = document.createElement('details')
+  menu.className = 'transit'
   menu.style.cssText =
-    'position:absolute;bottom:7%;right:3%;pointer-events:auto;padding:9px 14px;background:#102637ed;border-radius:7px;color:white;font:14px system-ui;z-index:4'
+    'pointer-events:auto;background:#102637ed;border-radius:7px;color:white;z-index:4'
   const title = document.createElement('summary')
   title.style.cursor = 'pointer'
   menu.append(title)
@@ -26,7 +27,10 @@ export function installTransit(
       confirm('即将离开翔安。未保存的进度会丢失，可取消并按 K 保存。继续前往' + names[name] + '？')
     menu.append(link)
   }
-  hud.append(menu)
+  // The tour campuses wrap their presets across the bottom on small screens,
+  // so their menu joins the weather button instead of covering the stops.
+  const dock = hud.classList.contains('siming') ? hud.querySelector('aside')! : hud
+  dock.append(menu)
   let last = ''
   window.addEventListener('keydown', (e) => {
     if (!e.repeat && e.code === 'KeyM' && !e.metaKey && !e.ctrlKey && !e.altKey) menu.open = !menu.open

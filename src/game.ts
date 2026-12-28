@@ -5,6 +5,7 @@ import { restoreSouthLab } from "./scene/southLab";
 import { restoreAxis } from "./scene/axis";
 import { installSorting } from "./scene/sorting";
 import { installTransit } from "./scene/transit";
+import { hintNodes } from "./hud";
 import { bounds, cameraFloor, restoreBikeHeading } from "./scene/site";
 import { clearSouthOverlap, southRevision } from "./scene/campus";
 import { ViewBudget, detectViewHints } from "./scene/viewBudget";
@@ -958,7 +959,11 @@ function frame(dt: number) {
           " m 可借车　 K 保存　 L 读取"
         : "沿敬贤路返回红棚　 K 保存　 L 读取";
   if (canChat() && campusLife.talk(p.x,p.z)) prompt += "　E　打招呼";
-  if (tip.textContent !== prompt) tip.textContent = prompt;
+  if (tip.textContent !== prompt) {
+    // Node harnesses run the loop with a text-only footer (see campusBus.ts).
+    if (typeof document.createElement === "function") tip.replaceChildren(...hintNodes(prompt));
+    else tip.textContent = prompt;
+  }
   const readout =
     (p.status === 3
       ? (Math.abs(p.x) <= 32 && p.z >= -360 ? "敬贤路" : "翔安校区")

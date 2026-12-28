@@ -8,7 +8,7 @@
   text-decoration: none;
 }
 .siming button,
-.siming aside a {
+.siming aside > a {
   border: 1px solid #ffffff45;
   border-radius: 5px;
   background: #142833de;
@@ -27,14 +27,23 @@
 }
 .siming aside {
   display: flex;
+  align-items: flex-start;
   gap: 8px;
+}
+/* The transit menu is a flex item here, next to the weather button. */
+.siming aside .transit {
+  position: static;
+  border: 1px solid #ffffff45;
+}
+.siming aside .transit summary {
+  font-weight: 600;
 }
 .siming button[aria-pressed='true'] {
   background: #ffce67;
   color: #152d36;
 }
 .siming button:hover,
-.siming aside a:hover {
+.siming aside > a:hover {
   outline: 1px solid white;
 }
 .siming-credit {
@@ -57,9 +66,13 @@
     display: none;
   }
   .siming button,
-  .siming aside a {
+  .siming aside > a {
     font-size: 12px;
     padding: 6px;
+  }
+  .siming aside .transit {
+    font-size: 12px;
+    padding: 5px 9px;
   }
   .siming header {
     font-size: 14px;
@@ -68,5 +81,12 @@
   .siming header small {
     font-size: 10px;
     letter-spacing: 0;
+  }
+}
+/* A phone is too narrow for the title and both controls on one row. */
+@media (max-width: 420px) {
+  .siming aside {
+    flex-direction: column;
+    align-items: flex-end;
   }
 }
