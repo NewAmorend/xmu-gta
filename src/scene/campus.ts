@@ -359,9 +359,38 @@ function instancePlantings(scene:T.Group){
   scene.add(group)
  }
 }
+function batchInstances(scene:T.Group){
+ scene.updateMatrixWorld(true)
+ const buckets=new Map<string,T.Mesh[]>()
+ scene.traverse(o=>{
+  if(!(o instanceof T.Mesh)||o instanceof T.InstancedMesh||Array.isArray(o.material))return
+  if(o.matrixWorld.determinant()<0)return
+  const key=o.geometry.uuid+'|'+o.material.uuid
+  let list=buckets.get(key)
+  if(!list){list=[];buckets.set(key,list)}
+  list.push(o)
+ })
+ for(const list of buckets.values()){
+  if(list.length<2)continue
+  const first=list[0]
+  const mat=first.material as T.MeshStandardMaterial
+  const inst=new T.InstancedMesh(first.geometry,mat,list.length)
+  inst.name=first.name+'_Inst'
+  inst.receiveShadow=true
+  inst.castShadow=mat.name!=='CoastalGlass'&&mat.name!=='SpotGlass'&&mat.name!=='RoadPaint'&&mat.name!=='TactileYellow'
+  for(let i=0;i<list.length;i++){
+   inst.setMatrixAt(i,list[i].matrixWorld)
+   list[i].removeFromParent()
+  }
+  inst.instanceMatrix.needsUpdate=true
+  inst.computeBoundingSphere()
+  scene.add(inst)
+ }
+}
 function prepareDistrict(d:CampusDistrict,scene:T.Group,ground:typeof elevation) {
  scene.name=d.id
  prepare(scene)
+ if(d.instanced)return batchInstances(scene)
  if(d.id===shuttleDistrict.id)return prepareShuttle(scene)
  if(d.id===stageDistrict.id)return prepareStage(scene)
  if(d.id===nanguangDistrict.id)return prepareNanguang(scene,glazing)
@@ -427,7 +456,7 @@ function prepareDistrict(d:CampusDistrict,scene:T.Group,ground:typeof elevation)
 }
 // New world-space GLBs need only a URL and streaming bounds. The existing
 // architecture exports also have per-building pads and authored facade LODs.
-type CampusDistrict=District & {parcels?:boolean}
+type CampusDistrict=District & {parcels?:boolean;instanced?:boolean}
 
 // InformaticsWest.glb carries the same rectangles used to build each tread,
 // ramp and wall. Blender local +Y points inward and west maps to -Z.
@@ -511,6 +540,11 @@ export const districts:CampusDistrict[]=[
   bounds:['E04','E05R','HMA','HMB','HMC','HMS'].map(id=>campusParcels[id].bounds),
   loadRadius:105,unloadRadius:145,
   collisions:westCollisions,
+ },
+ {
+  id:'east-outer',url:'/EastOuter.glb',instanced:true,
+  bounds:[[-165,148,20,264]],
+  loadRadius:110,unloadRadius:150,
  },
 ]
 

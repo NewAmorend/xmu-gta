@@ -27,7 +27,7 @@ try{
  const parser=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
  const pending=[]
  loader.loadAsync=url=>{
-  assert.ok(['/Campus.glb','/SportsPhase1.glb'].includes(url))
+  assert.ok(['/Campus.glb','/SportsPhase1.glb','/EastOuter.glb'].includes(url))
   const promise=readFile('public'+url).then(data=>
    parser.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),''))
   pending.push(promise)

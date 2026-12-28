@@ -135,6 +135,30 @@
       ]
     },
     {
+      "id": "east-outer",
+      "visibility": "public",
+      "kind": "runtime-glb",
+      "blend": "art/EastOuter.blend",
+      "export": "art/exports/EastOuter.glb",
+      "output": "public/EastOuter.glb",
+      "sources": [
+        "art/source/east_outer.py",
+        "art/source/fabricate.py"
+      ],
+      "inputs": [],
+      "packOptions": [
+        "--quantize-position",
+        "16",
+        "--quantize-texcoord",
+        "16"
+      ],
+      "origin": "East outer Sha Mei Road pedestrian overpass, bus stops, sidewalks, and opposite-side community enclosure built in Blender from OSM footprints and proportion estimates",
+      "license": "Project-original",
+      "usedBy": [
+        "src/scene/campus.ts"
+      ]
+    },
+    {
       "id": "sports-phase1",
       "visibility": "public",
       "kind": "runtime-glb",
