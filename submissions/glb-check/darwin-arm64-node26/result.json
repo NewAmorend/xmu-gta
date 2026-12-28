@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "taskId": "glb-check",
+  "toolVersions": {
+    "node": "26.13.1",
+    "python": "3.14.5"
+  },
+  "platform": "darwin-arm64",
+  "outputs": [
+    {
+      "path": "check.json",
+      "sha256": "2822e3f43b241000fbeb54440ce0c67fdfb074805e78cf8a0f07d5eee6943999"
+    }
+  ],
+  "notes": "1032107. macOS arm64 desktop without Blender; glb-check only. Manifest, GLB binary/NaN, privacy and baseline checks pass with 0 errors and 0 warnings."
+}
