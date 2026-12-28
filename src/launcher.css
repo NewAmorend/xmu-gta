@@ -516,3 +516,33 @@
     padding: 9px 12px;
   }
 }
+
+/* Landscape phones: with the nickname panel open the hint and the bottom row
+   must stay on screen. The shell scrolls if a soft keyboard still shrinks it. */
+@media (max-height: 480px) {
+  .xl-shell {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    overflow-y: auto;
+  }
+  .xl-kicker {
+    display: none;
+  }
+  .xl-logo-main,
+  .xl-logo-accent {
+    font-size: 48px;
+  }
+  .xl-subtitle {
+    margin: 8px 0 12px;
+  }
+  .xl-hero {
+    margin-bottom: 10px;
+  }
+  .xl-btn {
+    padding: 10px 16px;
+  }
+  .xl-join-panel {
+    margin-top: 10px;
+    padding: 12px 14px;
+  }
+}
