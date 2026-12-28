@@ -85,6 +85,7 @@ const bike = cycle(),
 const roadFleet = await installRoadVehicles(cars);
 const strapCase = rackStraps(caseObj);
 const walker = createCrossing(), roadUsers = [root, ...helpers.map(h => h.root)];
+const cameraPeople = [...helpers, pedestrian];
 const street = { junction, roadEdge, sidewalk: plan.sidewalk };
 const axles = (r = 0.338) => ({ front: wheel(r, street), rear: wheel(r, street) });
 let cycleAxles = axles();
@@ -941,6 +942,21 @@ function frame(dt: number) {
     }
     cam.position.copy(eye).addScaledVector(dir, first ? 0 : -camLen);
     cam.position.y = Math.max(cam.position.y, cameraFloor(cam.position.x, cam.position.z) + 0.19);
+    // People may cross the boom freely. When one reaches the camera itself,
+    // walking away from a volunteer say, it rises over their head for a
+    // moment instead of resting inside them.
+    if (!first) {
+      const at = cam.position;
+      let lift = 0;
+      const over = (x: number, y: number, z: number) => {
+        // Head and shoulder height only: a low camera looking up is left alone.
+        if (at.y > y + 1.9 || at.y < y + 1.1) return;
+        lift = Math.max(lift, (y + 2.02 - at.y) * T.MathUtils.smoothstep(0.8 - Math.hypot(at.x - x, at.z - z), 0, 0.46));
+      };
+      for (const a of cameraPeople) over(a.root.position.x, a.root.position.y, a.root.position.z);
+      campusLife.bodies(at.x, at.z, 0.8, over);
+      at.y += lift;
+    }
     cam.lookAt(cam.position.clone().add(dir));
     if (!first) cam.rotateX(0.109);
   }

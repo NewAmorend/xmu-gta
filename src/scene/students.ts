@@ -558,11 +558,21 @@ export async function students() {
       )
     )
   }
+  // Standing or walking students within range of a point, for a camera that
+  // must not come to rest inside them.
+  function bodies(x: number, z: number, range: number, visit: (x: number, y: number, z: number) => void) {
+    for (const { root, fall } of people) {
+      if (!root.parent || fall.active) continue
+      const q = root.position
+      if ((q.x - x) ** 2 + (q.z - z) ** 2 < range ** 2) visit(q.x, q.y, q.z)
+    }
+  }
   return {
     update,
     talk,
     blocks,
     occupied,
+    bodies,
     standingAt,
     traffic,
     template: scene,
