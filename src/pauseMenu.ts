@@ -275,6 +275,8 @@ export function installPauseMenu(opts: PauseMenuOptions): PauseMenuHandle {
   const setFocus = (idx: number) => {
     focusIdx = ((idx % btnEls.length) + btnEls.length) % btnEls.length
     btnEls.forEach((b, i) => b.classList.toggle('is-focused', i === focusIdx))
+    // On short screens the list scrolls; keep the chosen action in view.
+    btnEls[focusIdx].scrollIntoView({ block: 'nearest' })
   }
 
   const open = () => {

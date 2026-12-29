@@ -368,6 +368,64 @@
   color: rgba(255, 240, 234, 0.54);
 }
 
+/* Short screens (landscape phones, small laptop windows): the full list is about
+   620 px tall, so tighten the spacing to keep every action in view. */
+@media (max-height: 700px) {
+  .g6p-shell {
+    padding: 16px 22px;
+    gap: 14px 28px;
+  }
+  .g6p-head,
+  .g6p-foot-note {
+    display: none;
+  }
+  .g6p-title {
+    margin-bottom: 4px;
+    font-size: 22px;
+  }
+  .g6p-session {
+    margin-bottom: 10px;
+    padding: 3px 9px;
+  }
+  .g6p-actions {
+    gap: 6px;
+  }
+  .g6p-btn {
+    padding: 7px 14px 7px 16px;
+  }
+  .g6p-feedback {
+    margin-top: 6px;
+    min-height: 16px;
+  }
+  .g6p-side {
+    gap: 12px;
+  }
+}
+@media (max-height: 700px) and (min-width: 640px) {
+  .g6p-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Landscape phones: the descriptions wrap in the narrow two-column buttons. */
+@media (max-height: 480px) {
+  .g6p-btn {
+    gap: 8px;
+    padding: 7px 12px 7px 14px;
+  }
+  .g6p-btn-sub {
+    display: none;
+  }
+  .g6p-sec-title {
+    margin-bottom: 8px;
+  }
+  .g6p-keys-grid {
+    gap: 6px 12px;
+  }
+  .g6p-campus-link {
+    padding: 7px 11px;
+  }
+}
 @media (max-width: 780px) {
   .g6p-shell {
     grid-template-columns: 1fr;
