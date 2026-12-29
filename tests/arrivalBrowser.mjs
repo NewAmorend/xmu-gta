@@ -17,6 +17,13 @@ export async function enterSolo(page) {
   if (await solo.count()) await solo.click()
 }
 
+// The loading screen covers the game until the first frame has rendered and
+// it has faded. The WASD hint appears before that, so drags, screenshots and
+// frame timing must wait for it.
+export function loadingGone(page) {
+  return page.waitForFunction(()=>!document.querySelector('#xmu-loading'), null, {polling:50, timeout:60000})
+}
+
 // Software rendering thousands of intermediate frames is optional. This mode
 // still executes the production loop and draw traversal. Never use for timing.
 export function sampleFrames() {

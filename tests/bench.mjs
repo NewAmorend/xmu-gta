@@ -1,5 +1,5 @@
 import { chromium } from "playwright-core";
-import { enterSolo } from "./arrivalBrowser.mjs";
+import { enterSolo, loadingGone } from "./arrivalBrowser.mjs";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-gpu", "--use-angle=metal"],
@@ -26,6 +26,8 @@ for (let run = 0; run < 2; run++) {
       ];
     }),
   );
+  // The fading loading screen would count as stutter.
+  await loadingGone(page);
   await page.evaluate(() => {
     window.times = [];
     let last = performance.now(),

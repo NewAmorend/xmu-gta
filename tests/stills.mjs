@@ -1,5 +1,5 @@
 import { chromium } from "playwright-core";
-import { enterSolo } from "./arrivalBrowser.mjs";
+import { enterSolo, loadingGone } from "./arrivalBrowser.mjs";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-gpu", "--use-angle=metal"],
@@ -25,12 +25,15 @@ try {
   await page.waitForFunction(() =>
     document.querySelector("footer").innerText.includes("WASD"),
   );
+  // The drag below must reach the game, not the loading screen.
+  await loadingGone(page);
   await press("h");
   await drag(-96, -15);
   await shot("frontal");
   await page.reload();
   await enterSolo(page);
   await page.waitForFunction(()=>document.querySelector("footer").innerText.includes("WASD"))
+  await loadingGone(page)
   await k.down("Shift");
   await k.down("w");
   await page.waitForFunction(() =>

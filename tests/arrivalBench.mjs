@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {preview} from 'vite'
-import {enterSolo,launchBrowser} from './arrivalBrowser.mjs'
+import {enterSolo,launchBrowser,loadingGone} from './arrivalBrowser.mjs'
 
 function timings(deltas) {
   const a = [...deltas].sort((x,y)=>x-y)
@@ -32,6 +32,8 @@ async function sample(page, url, run, warm) {
   assert.deepEqual(meta.size,[1920,1080])
   if (!meta.device || /swiftshader|llvmpipe|software|softpipe|lavapipe/i.test(meta.device))
     throw Error('Hardware renderer unavailable or unknown. No GPU result. '+meta.device)
+  // The fading loading screen would count as stutter.
+  await loadingGone(page)
   const k=page.keyboard
   await page.evaluate(()=>{
     const samples=window.samples=[]
